@@ -66,8 +66,7 @@ server-monitor-dashboard/
 │   └── charts.js
 │
 ├── index.html
-├── README.md
-└── .gitignore
+
 ```
 
 ---
