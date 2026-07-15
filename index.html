@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Server Monitor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="bg-slate-950 text-white">
+    <div class="flex min-h-screen">
+      <!-- Navegacion lateral -->
+      <aside
+        class="w-64 bg-slate-900 p-6 overflow-hidden transition-all duration-300"
+        id="sidebar"
+      >
+        <h2 id="sidebarTitulo" class="text-2xl font-bold text-cyan-400 mb-10">Server Monitor</h2>
+        <nav>
+          <ul class="space-y-3">
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-800 transition">
+                <span>📊</span>
+                <span class="sidebar-text whitespace-nowrap">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-800 transition">
+                <span>🖥</span>
+                <span class="sidebar-text whitespace-nowrap" >Servidores</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-800 transition">
+                <span>⚠</span>
+                <span class="sidebar-text whitespace-nowrap">Alertas</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-800 transition">
+                <span>⚙</span>
+                <span class="sidebar-text whitespace-nowrap">Configuracion</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="flex-1 p-8">
+        <div
+          class="flex justify-between items-center bg-slate-800 p-2 mb-3 rounded-lg"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              id="navegacion"
+              type="button"
+              class="text-xl cursor-pointer"
+              aria-label="Abrir o cerrar navegación"
+            >
+              ☰
+            </button>
+            <h1 class="text-3xl font-bold text-cyan-600">Dashboard</h1>
+          </div>
+
+          <div class="bg-red-500 w-8 h-8 rounded-full"></div>
+        </div>
+        <p class="mb-4 text-slate-400">Estado general de los servidores</p>
+        <!-- Tarjetas estado -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+          <div class="bg-slate-800 rounded-lg p-3 shadow-lg shadow-blue-500/40">
+            <h3 class="mb-2 text-sm text-slate-300">CPU</h3>
+            <p class="mb-2 text-white text-4xl font-bold">34%</p>
+            <p>Healthy</p>
+          </div>
+          <div class="bg-slate-800 rounded-lg p-3 shadow-lg shadow-blue-500/40">
+            <h3 class="mb-2 text-sm text-slate-300">Memory</h3>
+            <p class="mb-2 text-white text-4xl font-bold">25%</p>
+            <p>Normal</p>
+          </div>
+          <div class="bg-slate-800 rounded-lg p-3 shadow-lg shadow-blue-500/40">
+            <h3 class="mb-2 text-sm text-slate-300">Storage</h3>
+            <p class="mb-2 text-white text-4xl font-bold">5%</p>
+            <p>Low</p>
+          </div>
+          <div class="bg-slate-800 rounded-lg p-3 shadow-lg shadow-blue-500/40">
+            <h3 class="mb-2 text-sm text-slate-300">Network</h3>
+            <p class="mb-2 text-white text-4xl font-bold">10%</p>
+            <p>Online</p>
+          </div>
+        </div>
+
+        <!-- Grafica -->
+        <!-- flex flex-col por si se desborda la grafica -->
+        <div
+          class="bg-slate-800 h-80 w-full rounded-lg shadow-lg shadow-blue-500/40 flex flex-col"
+        >
+          <div
+            class="flex justify-between items-center bg-slate-700 p-4 rounded-t-lg"
+          >
+            <p class="font-bold">Servidor principal</p>
+            <p class="font-bold text-green-400">Healthy</p>
+          </div>
+          <div class="bg-slate-600 p-3">
+            <canvas id="graficaCpu"> </canvas>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
